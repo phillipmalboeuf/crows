@@ -4,6 +4,7 @@
   import type { LineItem } from '$lib/services/orders'
   import { invalidateAll } from '$app/navigation'
   import { getLocale } from '$lib/paraglide/runtime.js';
+  import { goblinsTablePan } from '$lib/actions/goblinsTablePan';
 
   let { data } = $props()
 
@@ -117,7 +118,7 @@
   </tfoot>
 </table>
 
-<table class="goblins">
+<table class="goblins" use:goblinsTablePan>
   <thead>
     <tr>
       <th>Goblin</th>

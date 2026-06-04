@@ -100,7 +100,7 @@ export const getOrdersByNumbers = async (numbers: string[]) => {
   const orders = await shopify.query({
     data: `
       query {
-        orders(first: 150, sortKey: CREATED_AT, query: "name:${numbers.join(' OR name:')}") {
+        orders(first: 250, sortKey: CREATED_AT, query: "name:${numbers.join(' OR name:')}") {
           edges {
             node {
               id

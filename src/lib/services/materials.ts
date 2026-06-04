@@ -54,15 +54,22 @@ export const getUnpaidOrders = async () => {
   const unpaidOrders = await directus(DIRECTUS_ADMIN_KEY).request(readItems('orders', {
     limit: 300,
     filter: {
-      _or: [
+      _and: [
         {
-          paid: { _neq: true }
+          goblin: { _nnull: true }
         },
         {
-          _and: [
-            { paid: { _eq: true } },
-            //@ts-expect-error
-            { date_updated: { _gte: oneWeekAgo } }
+          _or: [
+            {
+              paid: { _neq: true },
+            },
+            {
+              _and: [
+                { paid: { _eq: true } },
+                //@ts-expect-error
+                { date_updated: { _gte: oneWeekAgo } }
+              ]
+            }
           ]
         }
       ]

@@ -36,6 +36,7 @@
         return {
           orderId: data.orders[order.order]?.id,
           order: order.order,
+          customer: data.orders[order.order]?.customer,
           tags:  data.orders[order.order]?.tags,
           // created: order.createdAt,
           ready: order.ready,
@@ -91,7 +92,7 @@
   <tbody>
     {#each orders as order}
       <tr class:paid={order.paid}>
-        <td class="td--small"><a href="https://admin.shopify.com/store/foxes-and-ravens/orders/{order.orderId?.split('/Order/')[1]}" target="_blank">{order.order}</a></td>
+        <td class="td--small"><a href="https://admin.shopify.com/store/foxes-and-ravens/orders/{order.orderId?.split('/Order/')[1]}" target="_blank">{order.order}<br>{order.customer?.firstName} {order.customer?.lastName}</a></td>
         <td class="td--small">{relativeDate(data.orders[order.order]?.createdAt)}</td>
         <td>{order.tags ? order.tags.join(', ') : ''}</td>
         <td>{data.goblins.find(goblin => goblin.id === order.goblin)?.name}</td>

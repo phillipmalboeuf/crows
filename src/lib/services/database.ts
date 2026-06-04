@@ -9,42 +9,6 @@ export const getDatabaseOrders = async () => {
 
   const orders = await db.select().from(ordersTable).where(eq(ordersTable.fulfillmentStatus, 'fulfilled')).orderBy(desc(ordersTable.createdAt)).limit(2000)
 
-  // const orders = await shopify.query({
-  //   data: `
-  //     query {
-  //       orders(first: 250, sortKey: CREATED_AT, reverse: true, query: "fulfillment_status:fulfilled") {
-  //         edges {
-  //           node {
-  //             id
-  //             name
-  //             createdAt
-  //             customer {
-  //               id
-  //             }
-  //             lineItems(first: 10) {
-  //               edges {
-  //                 node {
-  //                   title
-  //                   quantity
-  //                   variant {
-  //                     id
-  //                     product {
-  //                       id
-  //                       title
-  //                     }
-  //                   }
-  //                 }
-  //               }
-  //             }
-  //           }
-  //         }
-  //       }
-  //     }
-  //   `
-  // })
-
-  // console.log(orders)
-
   return orders
 }
 

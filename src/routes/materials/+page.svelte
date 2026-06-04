@@ -47,6 +47,7 @@
               return {
                 orderId: order.id,
                 order: order.name,
+                customer: order.customer,
                 tags: order.tags,
                 created: order.createdAt,
                 lineItem: lineItem.title + (lineItem.variant?.title ? ' – ' + lineItem.variant?.title : ''),
@@ -62,6 +63,7 @@
           return {
             orderId: order.id,
             order: order.name,
+            customer: order.customer,
             tags: order.tags,
             created: order.createdAt,
             lineItem: lineItem.title + (lineItem.variant?.title ? ' – ' + lineItem.variant?.title : ''),
@@ -123,7 +125,7 @@
   <tbody>
     {#each projects as project}
       <tr>
-        <td>{#if project.first}<a href="https://admin.shopify.com/store/foxes-and-ravens/orders/{project.orderId.split('/Order/')[1]}" target="_blank">{project.order}</a>{/if}</td>
+        <td>{#if project.first}<a href="https://admin.shopify.com/store/foxes-and-ravens/orders/{project.orderId.split('/Order/')[1]}" target="_blank">{project.order}<br>{project.customer?.firstName} {project.customer?.lastName}</a>{/if}</td>
         <td>{#if project.first}{relativeDate(project.created)}{/if}</td>
         <td>{#if project.first}{project.tags ? project.tags.join(', ') : ''}{/if}</td>
         <td>{project.lineItem}{#if project.customAttributes.length > 0}<br><small>{project.customAttributes.map(attribute => `${attribute.key}: ${attribute.value}`).join('\n ')}</small>{/if}</td>

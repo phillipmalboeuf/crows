@@ -14,6 +14,8 @@ export type Order = {
   lineItems: LineItem[]
   customer: {
     id: string
+    firstName: string
+    lastName: string
   }
 }
 
@@ -52,6 +54,8 @@ export const getOrders = async () => {
               tags
               customer {
                 id
+                firstName
+                lastName
               }
               totalPrice
               displayFulfillmentStatus
@@ -109,6 +113,8 @@ export const getOrdersByNumbers = async (numbers: string[]) => {
               tags
               customer {
                 id
+                firstName
+                lastName
               }
               subtotalPriceSet {
                 shopMoney {

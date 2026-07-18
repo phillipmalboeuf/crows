@@ -114,7 +114,7 @@ export const PUT: RequestHandler = async ({ request, setHeaders }) => {
       const updated = await directus(DIRECTUS_ADMIN_KEY).request(
         updateItemsBatch('orders', [{
           order: existingOrders[0].order,
-          ...goblin ? { goblin: { key: goblin } } : {},
+          ...(goblin !== undefined ? { goblin: goblin ? { key: goblin } : null } : {}),
           ready,
           paid
         }])
@@ -132,7 +132,7 @@ export const PUT: RequestHandler = async ({ request, setHeaders }) => {
       const created = await directus(DIRECTUS_ADMIN_KEY).request(
         createItem('orders', {
           order: name,
-          ...goblin ? { goblin: { key: goblin } } : {},
+          ...(goblin !== undefined ? { goblin: goblin ? { key: goblin } : null } : {}),
           ready,
           paid
         })

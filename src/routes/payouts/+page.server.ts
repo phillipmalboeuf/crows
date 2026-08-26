@@ -15,7 +15,7 @@ export const load = async ({ request }) => {
     getGoblins()
   ])
 
-  const orders = await getOrdersByNumbers(unpaidOrders.map(order => order.order))
+  const orders = await getOrdersByNumbers(unpaidOrders.filter(order => goblins.find(goblin => goblin.id === order.goblin?.key)?.contractor).map(order => order.order))
   
   return {
     unpaidOrders: unpaidOrders.filter(order => goblins.find(goblin => goblin.id === order.goblin?.key)?.contractor),

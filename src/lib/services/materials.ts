@@ -53,6 +53,7 @@ export const getUnpaidOrders = async () => {
   const oneWeekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString()
   const unpaidOrders = await directus(DIRECTUS_ADMIN_KEY).request(readItems('orders', {
     limit: 300,
+    sort: ['-date_updated'],
     filter: {
       _and: [
         {
@@ -75,5 +76,5 @@ export const getUnpaidOrders = async () => {
       ]
     }
   }))
-  return unpaidOrders
+  return unpaidOrders.sort((a, b) => new Date(b.date_updated).getTime() - new Date(a.date_updated).getTime())
 }

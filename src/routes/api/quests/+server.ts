@@ -3,9 +3,10 @@ import type { RequestHandler } from './$types'
 import { getOpenQuests, getProcessingTime, getQuestHistory } from '$lib/services/quests'
 
 export const GET: RequestHandler = async ({ setHeaders }) => {
+  const processingTime = getProcessingTime()
   const [processing, open, history] = await Promise.all([
-    getProcessingTime(),
-    getOpenQuests(),
+    processingTime,
+    processingTime.then((processing) => getOpenQuests(processing.days)),
     getQuestHistory()
   ])
 
